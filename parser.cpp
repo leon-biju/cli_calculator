@@ -5,6 +5,10 @@
 
 Parser::Parser(const std::vector<Token> &tokens): tokens{tokens}, pos{0} {}
 
+std::unique_ptr<Node> Parser::parse() {
+    return expr();
+}
+
 Token Parser::peek_token() const {
     return tokens[pos];
 }

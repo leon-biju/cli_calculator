@@ -24,7 +24,6 @@ int main(const int argc, const char** argv) {
     }
     // Now we parse this
     Parser parser(tokens);
-    std::unique_ptr<Node> root = parser.expr();
-
+    auto root = parser.parse();
     return 0;
 }

@@ -25,12 +25,15 @@ struct Node {
 class Parser {
 public:
     explicit Parser(const std::vector<Token>& tokens);
-    std::unique_ptr<Node> expr();
-    std::unique_ptr<Node> term();
-    std::unique_ptr<Node> factor();
+    std::unique_ptr<Node> parse();
+
 private:
     std::vector<Token> tokens;
     std::size_t pos;
+
+    std::unique_ptr<Node> expr();
+    std::unique_ptr<Node> term();
+    std::unique_ptr<Node> factor();
 
     Token peek_token() const;
     Token advance_token();

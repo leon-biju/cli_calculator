@@ -7,4 +7,5 @@ add_executable(cli_calculator main.cpp
         lexer.cpp
         lexer.h
         parser.h
-        parser.cpp)
+        parser.cpp
+        interpret.h)

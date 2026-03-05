@@ -1,8 +1,10 @@
 #include <print>
-#include "lexer.h"
 #include <vector>
 
+#include "lexer.h"
 #include "parser.h"
+#include "interpret.h"
+
 
 int main(const int argc, const char** argv) {
     if (argc <= 1) {
@@ -11,19 +13,12 @@ int main(const int argc, const char** argv) {
     }
 
     Lexer lexer(argv[1]);
-    std::vector<Token> tokens = lexer.tokenise();
-    std::println("{} tokens", tokens.size());
-    for (auto [type, value] : tokens) {
-        std::print("{}", to_string(type));
+    const std::vector<Token> tokens = lexer.tokenise();
 
-        if (type == TokenType::NUMBER) {
-            std::print("{}", value);
-        }
-        std::print("\n");
-
-    }
-    // Now we parse this
+    // Now parse into ast tree
     Parser parser(tokens);
-    auto root = parser.parse();
+    const auto root = parser.parse();
+    const double result = evaluate(root);
+    std::println("{}", result);
     return 0;
 }
